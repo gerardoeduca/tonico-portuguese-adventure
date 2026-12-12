@@ -16,6 +16,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAulaAdultosRouteImport } from './routes/_authenticated/aula-adultos'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedPortalNinosRouteImport } from './routes/_authenticated/portal-ninos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,12 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedPortalNinosRoute =
+  AuthenticatedPortalNinosRouteImport.update({
+    id: '/portal-ninos',
+    path: '/portal-ninos',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -60,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/aula-adultos': typeof AuthenticatedAulaAdultosRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/portal-ninos': typeof AuthenticatedPortalNinosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -68,6 +76,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/aula-adultos': typeof AuthenticatedAulaAdultosRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/portal-ninos': typeof AuthenticatedPortalNinosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -78,6 +87,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/aula-adultos': typeof AuthenticatedAulaAdultosRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/portal-ninos': typeof AuthenticatedPortalNinosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aula-adultos'
     | '/dashboard'
+    | '/portal-ninos'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aula-adultos'
     | '/dashboard'
+    | '/portal-ninos'
   id:
     | '__root__'
     | '/'
@@ -105,6 +117,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/aula-adultos'
     | '/_authenticated/dashboard'
+    | '/_authenticated/portal-ninos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/portal-ninos': {
+      id: '/_authenticated/portal-ninos'
+      path: '/portal-ninos'
+      fullPath: '/portal-ninos'
+      preLoaderRoute: typeof AuthenticatedPortalNinosRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
@@ -172,12 +192,14 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedAulaAdultosRoute: typeof AuthenticatedAulaAdultosRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedPortalNinosRoute: typeof AuthenticatedPortalNinosRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedAulaAdultosRoute: AuthenticatedAulaAdultosRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedPortalNinosRoute: AuthenticatedPortalNinosRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

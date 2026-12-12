@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { calculateCourseGrade, starsFromScore } from "@/lib/grades";
 
 const adultWeights = { homework: 30, quizzes: 20, attendance: 10, final_exam: 15, oral: 25 };
+const kidsWeights = { practice: 25, quizzes: 25, homework: 20, attendance: 10, final_exam: 10, oral: 10 };
 
 describe("course grade rules", () => {
   it("applies Gerardo's adult weights to every component", () => {
@@ -39,6 +40,20 @@ describe("course grade rules", () => {
     expect(result.current).toBe(10);
     expect(result.complete).toBe(false);
     expect(result.passed).toBe(false);
+  });
+
+  it("applies the kids weights to every component", () => {
+    const result = calculateCourseGrade({
+      practiceScores: [8], quizScores: [6], homeworkGrades: [10], attendanceRate: 100,
+      finalExamScore: 8, oralGrade: 6, weights: kidsWeights,
+    });
+    expect(result.overall).toBe(7.9);
+    expect(result.complete).toBe(true);
+    expect(result.passed).toBe(true);
+  });
+
+  it("sums the kids weights to one hundred", () => {
+    expect(Object.values(kidsWeights).reduce((sum, weight) => sum + weight, 0)).toBe(100);
   });
 
   it("converts the numeric score to at most five stars", () => {

@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { BookOpen, GraduationCap, LayoutDashboard, LogOut, Menu, Settings, X } from "lucide-react";
+import { BookOpen, GraduationCap, LayoutDashboard, LogOut, Menu, Settings, Sparkles, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const links = [
     { to: "/dashboard" as const, label: "Mi inicio", icon: LayoutDashboard, show: true },
     { to: "/aula-adultos" as const, label: "Aula de adultos", icon: BookOpen, show: auth.isAdmin || auth.isTeacher || auth.profile?.audience !== "kids" },
+    { to: "/portal-ninos" as const, label: "Portal de niños", icon: Sparkles, show: auth.isAdmin || auth.isTeacher || auth.profile?.audience === "kids" },
     { to: "/admin" as const, label: "Administración", icon: Settings, show: auth.isAdmin },
   ].filter((link) => link.show);
 
