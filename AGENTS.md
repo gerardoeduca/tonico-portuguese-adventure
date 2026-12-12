@@ -33,3 +33,6 @@ use the editor.
 - Course content stays in `src/content/`; private reads, grading and corrections go through authenticated server functions so answers and other students' data never reach the browser.
 - The public landing and auth routes stay outside `src/routes/_authenticated/`; role-specific pages also verify permissions in their server functions.
 - Course grade calculations live in `src/lib/grades.ts` with tests for the school's configured weights and approval rules.
+
+- The campus workspace uses semantic campus/kids tokens and a shared navigation shell; age-specific styling must not change grading or permissions.
+- Public contact submissions use a validated server function with a honeypot, protected storage and fixed owner notifications; never accept arbitrary email recipients.

@@ -32,7 +32,7 @@ export const Route = createFileRoute("/_authenticated/portal-ninos")({
   loader: ({ context }) => context.queryClient.ensureQueryData(classroomQuery),
   errorComponent: RouteError,
   notFoundComponent: () => <p className="p-10 text-center">No encontramos el portal de niños.</p>,
-  head: () => ({ meta: [{ title: "Olá, Brasil! · Portal de niños" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Olá, Brasil! · Portal de niños" }, { name: "description", content: "Historias, canciones y juegos con Tonico para aprender portugués." }, { property: "og:title", content: "Olá, Brasil! · Portal de niños" }, { property: "og:description", content: "Historias, canciones y juegos con Tonico para aprender portugués." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: KidsPortalPage,
 });
 
@@ -89,10 +89,10 @@ function KidsPortalPage() {
   const hasFinalShow = Boolean(week.finalShow);
 
   return (
-    <div className="mx-auto max-w-[1500px] px-4 py-8 sm:px-6 lg:px-8">
-      <section className="relative overflow-hidden rounded-[2.5rem] bg-primary p-7 text-primary-foreground sm:p-10">
+    <div className="kids-classroom mx-auto max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8">
+      <section className="kids-header relative overflow-hidden rounded-[2rem] p-5 sm:p-7">
         <div className="tile-pattern absolute inset-0 opacity-20" />
-        <div className="relative grid gap-8 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
+        <div className="relative grid gap-8 sm:grid-cols-[minmax(0,1fr)_140px] lg:items-center">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 px-4 py-2 text-xs font-extrabold uppercase tracking-widest text-sun"><Sparkles className="size-4" />Portal de niños</span>
             <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">{data.course.title}</h1>
@@ -104,9 +104,8 @@ function KidsPortalPage() {
             </div>
             <Progress value={totalActivities ? (doneActivities / totalActivities) * 100 : 0} className="mt-6 max-w-md bg-primary-foreground/20" />
           </div>
-          <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute -left-6 top-6 size-24 rounded-full border-[14px] border-sun/70" />
-            <img src={tonicoFor(week.n)} alt="Tonico, el lobo-guará que acompaña el curso" className="relative ml-auto aspect-square w-[86%] rounded-[2.5rem_2.5rem_6rem_2.5rem] border-8 border-card object-cover shadow-2xl" />
+          <div className="relative mx-auto flex w-full justify-center">
+            <img src={tonicoFor(week.n)} alt="Tonico, el lobo-guará que acompaña el curso" width={288} height={576} fetchPriority="high" className="relative object-contain" />
           </div>
         </div>
       </section>
@@ -120,7 +119,7 @@ function KidsPortalPage() {
 
       <div className="mt-8">
         <p className="mb-3 text-xs font-extrabold uppercase tracking-widest text-muted-foreground">La trilha de Tonico</p>
-        <div className="flex gap-3 overflow-x-auto pb-3">
+        <div className="kids-weeks gap-3 pb-3">
           {weeks.map((item) => {
             const total = weekActivities(item).length;
             const done = completedScores(item).length;
@@ -183,7 +182,7 @@ function KidsPortalPage() {
                 {week.story.lines.map((line, index) => (
                   <div key={index} className={cn("flex items-end gap-3", index % 2 === 1 && "flex-row-reverse")}>
                     {line.speaker === "Tonico"
-                      ? <img src={tonicoFor(week.n)} alt="" className="size-12 shrink-0 rounded-2xl border-2 border-card object-cover shadow" />
+                      ? <img src={tonicoFor(week.n)} alt="" width={288} height={576} loading="lazy" className="h-16 w-8 shrink-0 object-contain mix-blend-multiply" />
                       : <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-secondary font-display text-xl font-bold text-secondary-foreground">{line.speaker.charAt(0)}</span>}
                     <div className={cn("max-w-lg rounded-3xl px-5 py-4", index % 2 === 1 ? "rounded-br-lg bg-secondary" : "rounded-bl-lg bg-muted")}>
                       <p className="text-xs font-extrabold uppercase tracking-wider text-primary">{line.speaker}</p>
@@ -292,7 +291,7 @@ function KidsPortalPage() {
           </details>
         )}
 
-        <div className="mt-8 flex items-center justify-between">
+        <div className="classroom-footer-buttons mt-8 flex items-center justify-between">
           <Button variant="outline" disabled={week.n === 1} onClick={() => setSelectedWeek(Math.max(1, week.n - 1))}><ArrowLeft />Semana anterior</Button>
           <Button variant="outline" disabled={week.n === weeks.length} onClick={() => setSelectedWeek(Math.min(weeks.length, week.n + 1))}>Semana siguiente<ArrowRight /></Button>
         </div>

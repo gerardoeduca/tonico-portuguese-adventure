@@ -15,3 +15,10 @@
 - Confirmar horarios y enlaces de Meet/Zoom de los grupos.
 - Suministrar la lista real de estudiantes y acudientes.
 - Hay créditos agotados: continuar el trabajo requiere créditos disponibles.
+
+## Correcciones de diseño y contacto
+- [ ] Reorganizar inicio como acceso a la escuela, con estilos distintos para niños y adultos.
+- [ ] Mejorar logo, tipografía, tamaño de mascota y adaptación móvil.
+- [ ] Añadir WhatsApp Colombia y Costa Rica; quitar mailto.
+- [ ] Guardar mensajes del formulario y avisar al propietario; comprobar envío.
+- [ ] Reemplazar copias con fondo cuando Gerardo adjunte los PNG transparentes originales.

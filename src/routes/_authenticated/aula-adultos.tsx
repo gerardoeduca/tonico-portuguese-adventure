@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/aula-adultos")({
   loader: ({ context }) => context.queryClient.ensureQueryData(classroomQuery),
   errorComponent: RouteError,
   notFoundComponent: () => <p className="p-10 text-center">Curso no encontrado.</p>,
-  head: () => ({ meta: [{ title: "Primeiro contato · Aula de adultos" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Primeiro contato · Aula de adultos" }, { name: "description", content: "Lecciones, conversación y práctica de portugués para adultos." }, { property: "og:title", content: "Primeiro contato · Aula de adultos" }, { property: "og:description", content: "Lecciones, conversación y práctica de portugués para adultos." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: AdultClassroomPage,
 });
 
@@ -43,7 +43,7 @@ function AdultClassroomPage() {
   const savedFor = (id: string) => data.progress.find((row) => row.activity_key === id);
 
   return (
-    <div className="mx-auto max-w-[1500px] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="adults-classroom mx-auto max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8">
       <section className="relative overflow-hidden rounded-[2rem] bg-primary p-7 text-primary-foreground sm:p-9">
         <div className="tile-pattern absolute inset-0 opacity-20" />
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -77,7 +77,7 @@ function AdultClassroomPage() {
             <TabsContent value="homework" className="mt-6"><HomeworkForm homework={week.homework} week={week.n} contentKey="adultos" existing={data.submissions.find((row) => row.week === week.n)} canSubmit={data.canSubmit} /></TabsContent>
             {week.n === 8 && data.final && <TabsContent value="final" className="mt-6 space-y-6"><section className="rounded-3xl bg-primary p-7 text-primary-foreground"><GraduationCap className="size-8 text-sun" /><h3 className="mt-4 font-display text-3xl font-semibold">Tu meta está cerca</h3><p className="mt-3 max-w-2xl leading-7 text-primary-foreground/75">{data.final.examDescription}</p></section>{data.final.exam.map((exercise) => <ExerciseRunner key={exercise.id} exercise={exercise} contentKey="adultos" saved={savedFor(exercise.id)} canSubmit={data.canSubmit} />)}<section className="rounded-3xl border bg-card p-7"><h3 className="font-display text-2xl font-semibold">Presentación oral</h3><p className="mt-3 leading-7 text-muted-foreground">{data.final.oralDescription}</p><div className="mt-5 grid gap-3 sm:grid-cols-2">{data.final.oralRubric.map((item) => <div key={item.criterion} className="rounded-xl bg-muted/50 p-4"><p className="font-bold">{item.criterion}</p><p className="text-sm text-muted-foreground">{item.points} puntos</p></div>)}</div></section></TabsContent>}
           </Tabs>
-          <div className="mt-8 flex items-center justify-between"><Button variant="outline" disabled={selectedWeek === 1} onClick={() => setSelectedWeek((current) => Math.max(1, current - 1))}><ArrowLeft />Semana anterior</Button><Button variant="outline" disabled={selectedWeek === 8} onClick={() => setSelectedWeek((current) => Math.min(8, current + 1))}>Siguiente semana<ArrowRight /></Button></div>
+          <div className="classroom-footer-buttons mt-8 flex items-center justify-between"><Button variant="outline" disabled={selectedWeek === 1} onClick={() => setSelectedWeek((current) => Math.max(1, current - 1))}><ArrowLeft />Semana anterior</Button><Button variant="outline" disabled={selectedWeek === 8} onClick={() => setSelectedWeek((current) => Math.min(8, current + 1))}>Siguiente semana<ArrowRight /></Button></div>
         </main>
       </div>
     </div>

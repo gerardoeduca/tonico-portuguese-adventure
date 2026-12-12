@@ -115,6 +115,34 @@ export type Database = {
           },
         ]
       }
+      contact_submissions: {
+        Row: {
+          audience: string
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          audience: string
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+        }
+        Update: {
+          audience?: string
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+        }
+        Relationships: []
+      }
       courses: {
         Row: {
           audience: Database["public"]["Enums"]["audience"]

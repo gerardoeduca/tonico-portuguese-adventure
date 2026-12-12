@@ -4,7 +4,6 @@ import { useState, type ReactNode } from "react";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
-import { cn } from "@/lib/utils";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const auth = useAuth();
@@ -16,55 +15,21 @@ export function AppShell({ children }: { children: ReactNode }) {
     { to: "/portal-ninos" as const, label: "Portal de niños", icon: Sparkles, show: auth.isAdmin || auth.isTeacher || auth.profile?.audience === "kids" },
     { to: "/admin" as const, label: "Administración", icon: Settings, show: auth.isAdmin },
   ].filter((link) => link.show);
-
-  const signOut = async () => {
-    await auth.signOut();
-    await navigate({ to: "/" });
-  };
-
-  return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex h-18 max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Brand />
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegación principal">
-            {links.map(({ to, label, icon: Icon }) => (
-              <Link key={to} to={to} className="rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition hover:bg-secondary hover:text-secondary-foreground" activeProps={{ className: "bg-secondary text-secondary-foreground" }}>
-                <span className="flex items-center gap-2"><Icon className="size-4" />{label}</span>
-              </Link>
-            ))}
-          </nav>
-          <div className="hidden items-center gap-3 sm:flex">
-            <div className="text-right">
-              <p className="max-w-44 truncate text-sm font-bold">{auth.profile?.full_name || "Mi cuenta"}</p>
-              <p className="max-w-44 truncate text-xs text-muted-foreground">{auth.profile?.email || auth.session?.user.email}</p>
-            </div>
-            <Button variant="ghost" size="icon" onClick={signOut} aria-label="Cerrar sesión"><LogOut /></Button>
-          </div>
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Cerrar menú" : "Abrir menú"}>
-            {open ? <X /> : <Menu />}
-          </Button>
-        </div>
-        {open && (
-          <div className="border-t bg-card p-4 lg:hidden">
-            <nav className="mx-auto flex max-w-2xl flex-col gap-1">
-              {links.map(({ to, label, icon: Icon }) => (
-                <Link key={to} to={to} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold" activeProps={{ className: "bg-secondary text-secondary-foreground" }}>
-                  <Icon className="size-5" />{label}
-                </Link>
-              ))}
-              <button onClick={signOut} className={cn("flex items-center gap-3 rounded-xl px-4 py-3 text-left font-semibold text-muted-foreground")}><LogOut className="size-5" />Cerrar sesión</button>
-            </nav>
-          </div>
-        )}
-      </header>
+  const signOut = async () => { await auth.signOut(); await navigate({ to: "/" }); };
+  return <div className="school-layout signed-school">
+    <aside className="school-sidebar">
+      <div className="flex items-center justify-between gap-3"><Brand className="school-brand" /><Button variant="ghost" size="icon" className="text-campus-foreground lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open}>{open ? <X /> : <Menu />}</Button></div>
+      <p className="sidebar-caption">MI APRENDIZAJE</p>
+      <nav className={open ? "school-nav" : "school-nav hidden lg:flex"} aria-label="Navegación principal">
+        {links.map(({ to, label, icon: Icon }) => <Link key={to} to={to} onClick={() => setOpen(false)} activeProps={{ className: "is-active" }}><Icon />{label}</Link>)}
+        <button onClick={signOut} className="flex min-h-12 items-center gap-3 rounded-xl px-4 text-left text-sm text-campus-foreground/75"><LogOut className="size-5" />Cerrar sesión</button>
+      </nav>
+      <div className="sidebar-bottom"><GraduationCap /><p>Aprender hoy.<br /><strong>Transformar el mañana.</strong></p></div>
+    </aside>
+    <div className="school-workspace">
+      <header className="school-topbar"><div><GraduationCap className="size-5" /><strong>Mi espacio de aprendizaje</strong></div><div className="min-w-0"><span className="max-w-40 truncate font-semibold">{auth.profile?.full_name || "Mi cuenta"}</span><Button variant="ghost" size="icon" onClick={signOut} aria-label="Cerrar sesión"><LogOut /></Button></div></header>
       <main>{children}</main>
-      <footer className="mt-16 border-t py-8">
-        <div className="mx-auto flex max-w-[1500px] flex-col gap-2 px-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <span>Gerardo Leyton · Educación para el Futuro</span>
-          <span className="flex items-center gap-2"><GraduationCap className="size-4" />Aprender hoy, transformar el mañana.</span>
-        </div>
-      </footer>
+      <footer className="school-footer px-6"><span>Gerardo Leyton · Educación para el Futuro</span><span>Aprender hoy, transformar el mañana.</span></footer>
     </div>
-  );
+  </div>;
 }

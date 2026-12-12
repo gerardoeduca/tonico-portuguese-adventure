@@ -5,11 +5,13 @@ import { cn } from "@/lib/utils";
 
 export function Brand({ compact = false, className }: { compact?: boolean; className?: string }) {
   return (
-    <Link to="/" aria-label="Gerardo Leyton, inicio" className={cn("inline-flex items-center", className)}>
+    <Link to="/" aria-label="Gerardo Leyton, inicio" className={cn("inline-flex min-w-0 items-center", className)}>
       <img
         src={compact ? logoMarkAsset.url : logoAsset.url}
+        width={compact ? 128 : 1366}
+        height={compact ? 128 : 420}
         alt="Gerardo Leyton · Educación para el Futuro"
-        className={compact ? "size-10 object-contain" : "h-11 w-auto max-w-56 object-contain object-left"}
+        className={compact ? "size-12 object-contain" : "h-auto w-64 max-w-full object-contain object-left"}
       />
     </Link>
   );

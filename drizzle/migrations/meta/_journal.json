@@ -8,6 +8,20 @@
       "when": 1797041939558,
       "tag": "0000_seed_school_catalog",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797042111880,
+      "tag": "0001_school_contact_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797042278902,
+      "tag": "0002_optimize_contact_access",
+      "breakpoints": true
     }
   ]
 }

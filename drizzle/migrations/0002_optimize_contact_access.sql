@@ -1,0 +1,1 @@
+ALTER POLICY "Administrators read contact messages" ON public.contact_submissions USING ((select public.has_role((select auth.uid()), 'admin'::public.app_role)));
