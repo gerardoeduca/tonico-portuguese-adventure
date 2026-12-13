@@ -1,11 +1,15 @@
 # Trabajo pendiente
 
+- [ ] Actualizar oferta pública a dos ciclos independientes de 4 semanas / 8 horas, tarifas tentativas y condiciones.
+- [ ] Añadir encuesta de disponibilidad y edición administrativa de precios, promoción y Google Forms.
+- [ ] Verificar oferta, guardado de encuesta y adaptación móvil.
+
 - [ ] Bloque 1: portada, acceso, administración y aula de adultos están escritos; falta probar el recorrido con cuentas reales y publicar.
 - [x] Catálogo de la escuela: área Idiomas → programa Portugués de Brasil → nivel Inicio → 2 cursos (Primeiro contato, Olá, Brasil!) creados con las notas de aprobación.
 - [x] Bloque 2: portal infantil con Tonico (historia, palabras, canción, juegos, misión familiar, reto, gran juego y show final) en /portal-ninos.
 - [ ] Construir la pantalla del profesor para asistencia, calificaciones, rúbrica final y avisos (las funciones de datos ya existen).
 - [ ] Construir la pantalla del acudiente para avance, notas, asistencia y entregas familiares (las funciones de datos ya existen).
-- [ ] Boletín, certificado y hojas de ejercicios descargables.
+- [ ] Boletín y hojas de ejercicios descargables (sin diploma ni certificación oficial para el ciclo inicial).
 - [ ] Pruebas de permisos y recorrido completo con cuentas reales.
 - [ ] Publicar la versión terminada.
 

@@ -8,7 +8,7 @@ export const getAdminData = createServerFn({ method: "GET" })
     const { supabase, userId } = context;
     const { data: admin } = await supabase.rpc("has_role", { _role: "admin", _user_id: userId });
     if (!admin) throw new Error("Esta sección es solo para administradores.");
-    const [profiles, roles, courses, groups, teachers, enrollments, guardians, submissions, attendance, contacts] = await Promise.all([
+    const [profiles, roles, courses, groups, teachers, enrollments, guardians, submissions, attendance, contacts, interests] = await Promise.all([
       supabase.from("profiles").select("id,full_name,email,audience,active,created_at").order("created_at", { ascending: false }),
       supabase.from("user_roles").select("id,user_id,role"),
       supabase.from("courses").select("id,title,audience,content_key,start_date,end_date,weeks,weights,pass_grade,min_attendance"),
@@ -19,10 +19,13 @@ export const getAdminData = createServerFn({ method: "GET" })
       supabase.from("submissions").select("id,student_id,course_id,week,grade"),
       supabase.from("attendance").select("group_id,student_id,week,status"),
       supabase.from("contact_submissions").select("id,name,email,audience,message,created_at").order("created_at", { ascending: false }).limit(100),
+      supabase.from("course_interest_responses").select("id,country,audience,days,time_windows,created_at").order("created_at", { ascending: false }).limit(1000),
     ]);
     if (contacts.error) throw new Error("No pudimos cargar las consultas.");
+    if (interests.error) throw new Error("No pudimos cargar la disponibilidad.");
     return {
       contacts: contacts.data ?? [],
+      interests: interests.data ?? [],
       profiles: profiles.data ?? [], roles: roles.data ?? [], courses: courses.data ?? [],
       groups: groups.data ?? [], teachers: teachers.data ?? [], enrollments: enrollments.data ?? [],
       guardians: guardians.data ?? [], submissions: submissions.data ?? [], attendance: attendance.data ?? [],

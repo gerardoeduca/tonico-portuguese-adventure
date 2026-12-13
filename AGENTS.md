@@ -37,3 +37,5 @@ use the editor.
 - The campus workspace uses semantic campus/kids tokens and a shared navigation shell; age-specific styling must not change grading or permissions.
 - Public contact submissions use a validated server function with a honeypot, protected storage and fixed owner notifications; never accept arbitrary email recipients.
 - Course catalog reads require an active program and area; authenticated admins and related group members retain access to inactive courses so existing teaching workflows remain available.
+- Public launch pricing and promotion dates are read from `course_launch_offer`; administrator-only writes are validated in server functions and RLS so visitors cannot change the offer.
+- Interest responses use a separate protected table and anonymous validated server submission; they never create enrollments or payments, because availability is not a reservation.

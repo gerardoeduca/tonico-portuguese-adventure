@@ -29,6 +29,13 @@
       "when": 1797122818230,
       "tag": "0003_restrict_course_catalog_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797178792474,
+      "tag": "0004_course_launch_offer_and_interest",
+      "breakpoints": true
     }
   ]
 }

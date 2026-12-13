@@ -143,6 +143,71 @@ export type Database = {
         }
         Relationships: []
       }
+      course_interest_responses: {
+        Row: {
+          audience: string
+          country: string
+          created_at: string
+          days: string[]
+          id: string
+          time_windows: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          audience: string
+          country: string
+          created_at?: string
+          days: string[]
+          id?: string
+          time_windows: string[]
+        }
+        Update: {
+          audience?: string
+          country?: string
+          created_at?: string
+          days?: string[]
+          id?: string
+          time_windows?: string[]
+        }
+        Relationships: []
+      }
+      course_launch_offer: {
+        Row: {
+          early_cop: number
+          early_crc: number
+          early_end: string
+          early_start: string
+          google_forms_url: string
+          id: string
+          regular_cop: number
+          regular_crc: number
+          regular_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          early_cop?: number
+          early_crc?: number
+          early_end?: string
+          early_start?: string
+          google_forms_url?: string
+          id: string
+          regular_cop?: number
+          regular_crc?: number
+          regular_start?: string
+        }
+        Update: {
+          early_cop?: number
+          early_crc?: number
+          early_end?: string
+          early_start?: string
+          google_forms_url?: string
+          id?: string
+          regular_cop?: number
+          regular_crc?: number
+          regular_start?: string
+        }
+        Relationships: []
+      }
       courses: {
         Row: {
           audience: Database["public"]["Enums"]["audience"]
