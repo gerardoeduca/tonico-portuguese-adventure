@@ -22,6 +22,13 @@
       "when": 1797042278902,
       "tag": "0002_optimize_contact_access",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797122818230,
+      "tag": "0003_restrict_course_catalog_reads",
+      "breakpoints": true
     }
   ]
 }

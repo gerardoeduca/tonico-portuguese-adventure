@@ -36,3 +36,4 @@ use the editor.
 
 - The campus workspace uses semantic campus/kids tokens and a shared navigation shell; age-specific styling must not change grading or permissions.
 - Public contact submissions use a validated server function with a honeypot, protected storage and fixed owner notifications; never accept arbitrary email recipients.
+- Course catalog reads require an active program and area; authenticated admins and related group members retain access to inactive courses so existing teaching workflows remain available.
