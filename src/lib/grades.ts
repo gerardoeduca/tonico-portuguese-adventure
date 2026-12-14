@@ -4,6 +4,8 @@ export type GradeInput = {
   practiceScores: number[];
   quizScores: number[];
   homeworkGrades: number[];
+  challengeScores?: number[];
+  finalGameScores?: number[];
   attendanceRate: number | null;
   finalExamScore: number | null;
   oralGrade: number | null;
@@ -20,8 +22,10 @@ export function calculateCourseGrade(input: GradeInput) {
     practice: average(input.practiceScores),
     quizzes: average(input.quizScores),
     homework: average(input.homeworkGrades),
+    challenges: average(input.challengeScores ?? []),
     attendance: input.attendanceRate === null ? null : input.attendanceRate / 10,
     final_exam: input.finalExamScore,
+    final_game: average(input.finalGameScores ?? []),
     oral: input.oralGrade,
   };
   const components = Object.entries(input.weights).map(([key, weight]) => ({

@@ -4,10 +4,13 @@ import { findExercise } from "@/lib/classroom.server";
 import { INTRO_WEEKS, LIVE_HOURS_PER_WEEK, introWeekSchema } from "@/lib/intro";
 import { tonicoChatSchema } from "@/lib/tonico";
 describe("Primer ciclo independiente", () => {
-  it.each([adultWeeks, kidsWeeks])("ofrece cuatro semanas de dos horas, ocho en total", weeks => {
-    expect(weeks.map(w => w.n)).toEqual([1,2,3,4]);
-    expect(weeks.length * LIVE_HOURS_PER_WEEK).toBe(8);
-  });
+  it.each([{ weeks: adultWeeks }, { weeks: kidsWeeks }])(
+    "ofrece cuatro semanas de dos horas, ocho en total",
+    ({ weeks }) => {
+      expect(weeks.map((w) => w.n)).toEqual([1, 2, 3, 4]);
+      expect(weeks.length * LIVE_HOURS_PER_WEEK).toBe(8);
+    },
+  );
   it("rechaza entregas y asistencia fuera del ciclo", () => {
     expect(introWeekSchema.parse(INTRO_WEEKS)).toBe(4);
     expect(introWeekSchema.safeParse(5).success).toBe(false);

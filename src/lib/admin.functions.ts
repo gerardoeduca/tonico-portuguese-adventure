@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { parseCourseWeights } from "./course-weights";
 
 export const getAdminData = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -100,6 +101,34 @@ export const updateProfile = createServerFn({ method: "POST" })
     if (!admin) throw new Error("Solo el administrador puede editar perfiles.");
     const { error } = await context.supabase.from("profiles").update({ full_name: data.fullName, audience: data.audience, active: data.active }).eq("id", data.userId);
     if (error) throw new Error("No pudimos actualizar el perfil.");
+    return { ok: true };
+  });
+
+export const saveCourseWeights = createServerFn({ method: "POST" })
+  .inputValidator((data) => z.object({
+    courseId: z.string().uuid(),
+    weights: z.record(z.string(), z.number().int().min(0).max(100)),
+  }).parse(data))
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context, data }) => {
+    const { data: admin } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
+    if (!admin) throw new Error("Solo el administrador puede editar las ponderaciones.");
+
+    const { data: course, error: courseError } = await context.supabase
+      .from("courses")
+      .select("audience")
+      .eq("id", data.courseId)
+      .maybeSingle();
+    if (courseError || !course) throw new Error("No encontramos el curso.");
+
+    const weights = parseCourseWeights(course.audience, data.weights);
+    const { data: saved, error } = await context.supabase
+      .from("courses")
+      .update({ weights })
+      .eq("id", data.courseId)
+      .select("id")
+      .single();
+    if (error || !saved) throw new Error("No pudimos guardar las ponderaciones.");
     return { ok: true };
   });
 

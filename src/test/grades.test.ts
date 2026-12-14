@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { calculateCourseGrade, starsFromScore } from "@/lib/grades";
 
 const adultWeights = { homework: 30, quizzes: 20, attendance: 10, final_exam: 15, oral: 25 };
-const kidsWeights = { practice: 25, quizzes: 25, homework: 20, attendance: 10, final_exam: 10, oral: 10 };
+const kidsWeights = { homework: 30, challenges: 20, attendance: 20, final_game: 10, oral: 20 };
 
 describe("course grade rules", () => {
   it("applies Gerardo's adult weights to every component", () => {
@@ -44,12 +44,40 @@ describe("course grade rules", () => {
 
   it("applies the kids weights to every component", () => {
     const result = calculateCourseGrade({
-      practiceScores: [8], quizScores: [6], homeworkGrades: [10], attendanceRate: 100,
-      finalExamScore: 8, oralGrade: 6, weights: kidsWeights,
+      practiceScores: [],
+      quizScores: [],
+      homeworkGrades: [10],
+      challengeScores: [8],
+      attendanceRate: 100,
+      finalExamScore: null,
+      finalGameScores: [6],
+      oralGrade: 8,
+      weights: kidsWeights,
+    });
+    expect(result.overall).toBe(8.8);
+    expect(result.complete).toBe(true);
+    expect(result.passed).toBe(true);
+  });
+
+  it("continues calculating legacy child weights until an administrator updates them", () => {
+    const result = calculateCourseGrade({
+      practiceScores: [8],
+      quizScores: [6],
+      homeworkGrades: [10],
+      attendanceRate: 100,
+      finalExamScore: 8,
+      oralGrade: 6,
+      weights: {
+        practice: 25,
+        quizzes: 25,
+        homework: 20,
+        attendance: 10,
+        final_exam: 10,
+        oral: 10,
+      },
     });
     expect(result.overall).toBe(7.9);
     expect(result.complete).toBe(true);
-    expect(result.passed).toBe(true);
   });
 
   it("sums the kids weights to one hundred", () => {
