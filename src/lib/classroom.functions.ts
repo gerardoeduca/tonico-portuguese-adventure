@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { introWeekSchema } from "./intro";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { scoreExercise } from "@/lib/exercise-scoring";
 import { findExercise, getClassroomData } from "@/lib/classroom.server";
@@ -54,7 +55,7 @@ export const submitHomework = createServerFn({ method: "POST" })
   .inputValidator((data) =>
     z.object({
       contentKey: contentSchema,
-      week: z.number().int().min(1).max(8),
+      week: introWeekSchema,
       textAnswer: z.string().max(12000),
       filePath: z.string().max(500).nullable(),
       fileType: z.string().max(120).nullable(),

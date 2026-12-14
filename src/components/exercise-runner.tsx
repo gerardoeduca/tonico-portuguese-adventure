@@ -13,6 +13,10 @@ import { starsFromScore } from "@/lib/grades";
 import { StarRow } from "@/components/star-row";
 import { cn } from "@/lib/utils";
 
+import poseThink from "@/assets/tonico-pose-4.png.asset.json";
+import poseHappy from "@/assets/tonico-pose-5.png.asset.json";
+import poseThumb from "@/assets/tonico-pose-6.png.asset.json";
+
 type Answers = Record<string, unknown>;
 const labels: Record<Exercise["type"], string> = { mc: "Elige", fill: "Completa", order: "Ordena", match: "Empareja", classify: "Clasifica", tf: "Verdadero o falso", clock: "¿Qué hora es?", dialogue_choice: "Conversación", memory: "Memoria", listen: "Escucha", record: "Tu voz", activity: "Actividad" };
 
@@ -55,7 +59,7 @@ export function ExerciseRunner({ exercise, contentKey, saved, canSubmit, kids = 
 
         {canSubmit ? <div className="mt-6 flex flex-wrap items-center gap-3 border-t pt-5"><Button onClick={() => mutation.mutate()} disabled={mutation.isPending || Object.keys(answers).length === 0} className={cn(kids && "h-12 rounded-full px-6")}>{mutation.isPending ? "Guardando…" : completed ? "Enviar un nuevo intento" : "Comprobar y guardar"}</Button>{completed && <Button variant="ghost" onClick={() => { setAnswers({}); setResult(null); }}><RotateCcw />Repetir</Button>}<span className="text-xs text-muted-foreground">Se guarda tu mejor resultado.</span></div> : <p className="mt-6 border-t pt-4 text-xs text-muted-foreground">Modo de consulta: necesitas una matrícula de estudiante para enviar respuestas.</p>}
         {mutation.isError && <p role="alert" className="mt-3 text-sm text-destructive">{mutation.error.message}</p>}
-        {result && result.score >= 0 && !mutation.isPending && (kids ? <div className="mt-5 rounded-2xl bg-sun/25 p-4 text-center"><p className="font-bold">¡Lo lograste!</p><div className="mt-2 flex justify-center"><StarRow score={result.score} /></div></div> : <div className={cn("mt-5 rounded-2xl p-4", result.score >= 6 ? "bg-secondary" : "bg-sun/25")}><div className="flex items-center justify-between gap-3"><p className="font-bold">Resultado de este intento: {result.score}/10</p><span className="text-xs font-semibold">Intento {result.attempts}</span></div><Progress value={result.score * 10} className="mt-3 bg-card" /></div>)}
+        {result && result.score >= 0 && !mutation.isPending && (kids ? <div className="mt-5 rounded-2xl bg-sun/25 p-4 text-center"><img src={result.score >= 8 ? poseHappy.url : result.score >= 6 ? poseThumb.url : poseThink.url} alt={result.score >= 6 ? "Tonico celebra tu esfuerzo" : "Tonico te anima a practicar"} width={288} height={576} loading="lazy" className="mx-auto h-28 w-20 object-contain" /><p className="font-bold">{result.score >= 6 ? "¡Lo lograste!" : "¡Sigue practicando con Tonico!"}</p><div className="mt-2 flex justify-center"><StarRow score={result.score} /></div></div> : <div className={cn("mt-5 rounded-2xl p-4", result.score >= 6 ? "bg-secondary" : "bg-sun/25")}><div className="flex items-center justify-between gap-3"><p className="font-bold">Resultado de este intento: {result.score}/10</p><span className="text-xs font-semibold">Intento {result.attempts}</span></div><Progress value={result.score * 10} className="mt-3 bg-card" /></div>)}
       </div>
     </article>
   );

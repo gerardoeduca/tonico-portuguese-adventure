@@ -2,13 +2,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, Gift, ListChecks, Music2, Sparkles, Trophy, Volume2 } from "lucide-react";
 import { useMemo, useState } from "react";
-import tonico1 from "@/assets/tonico_1.jpg.asset.json";
-import tonico2 from "@/assets/tonico_2.jpg.asset.json";
-import tonico3 from "@/assets/tonico_3.jpg.asset.json";
-import tonico4 from "@/assets/tonico_4.jpg.asset.json";
-import tonico5 from "@/assets/tonico_5.jpg.asset.json";
-import tonico6 from "@/assets/tonico_6.jpg.asset.json";
-import tonicoCarnaval from "@/assets/tonico_carnaval.jpg.asset.json";
+import tonico1 from "@/assets/tonico-pose-1.png.asset.json";
+import tonico2 from "@/assets/tonico-pose-2.png.asset.json";
+import tonico3 from "@/assets/tonico-pose-3.png.asset.json";
+import tonico4 from "@/assets/tonico-pose-4.png.asset.json";
+import tonico5 from "@/assets/tonico-pose-5.png.asset.json";
+import tonico6 from "@/assets/tonico-pose-6.png.asset.json";
+import tonicoCarnaval from "@/assets/tonico-fiesta.png.asset.json";
 import type { Exercise, KidsWeek } from "@/content/types";
 import { ExerciseRunner } from "@/components/exercise-runner";
 import { HomeworkForm } from "@/components/homework-form";
@@ -23,7 +23,7 @@ import { speakPortuguese, type ProgressRecord } from "@/lib/course";
 import { starsFromScore } from "@/lib/grades";
 import { cn } from "@/lib/utils";
 
-const tonicoImages = [tonico1, tonico2, tonico3, tonico4, tonico5, tonico6, tonico6, tonicoCarnaval];
+const tonicoImages = [tonico1, tonico2, tonico3, tonicoCarnaval];
 const tonicoFor = (weekNumber: number) => (tonicoImages[weekNumber - 1] ?? tonico1).url;
 
 const classroomQuery = queryOptions({ queryKey: ["classroom", "ninos"], queryFn: () => getClassroom({ data: "ninos" }) });
@@ -96,7 +96,7 @@ function KidsPortalPage() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 px-4 py-2 text-xs font-extrabold uppercase tracking-widest text-sun"><Sparkles className="size-4" />Portal de niños</span>
             <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">{data.course.title}</h1>
-            <p className="mt-4 max-w-xl leading-7 text-primary-foreground/75">Aprende con Tonico: historias, canciones, juegos y misiones en familia. Toca cualquier palabra para escucharla.</p>
+            <p className="mt-4 max-w-xl leading-7 text-primary-foreground/75">4 semanas · 8 horas en vivo · Inicio y horario por definir. Aprende con Tonico: historias, canciones, juegos y misiones en familia. Toca cualquier palabra para escucharla.</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
               <span className="flex items-center gap-2 text-sm"><Trophy className="size-5 text-sun" /><strong className="text-lg">{medals}</strong> de {weeks.length} medallas</span>
               <span className="flex items-center gap-2 text-sm"><Check className="size-5 text-sun" /><strong className="text-lg">{doneActivities}</strong> de {totalActivities} actividades</span>
@@ -105,7 +105,7 @@ function KidsPortalPage() {
             <Progress value={totalActivities ? (doneActivities / totalActivities) * 100 : 0} className="mt-6 max-w-md bg-primary-foreground/20" />
           </div>
           <div className="relative mx-auto flex w-full justify-center">
-            <img src={tonicoFor(week.n)} alt="Tonico, el lobo-guará que acompaña el curso" width={288} height={576} fetchPriority="high" className="relative object-contain" />
+            <img src={tonicoFor(week.n)} alt="Tonico, el lobo-guará que acompaña el curso" width={288} height={576} fetchPriority="high" className="relative h-56 w-auto max-w-full object-contain" />
           </div>
         </div>
       </section>
@@ -182,7 +182,7 @@ function KidsPortalPage() {
                 {week.story.lines.map((line, index) => (
                   <div key={index} className={cn("flex items-end gap-3", index % 2 === 1 && "flex-row-reverse")}>
                     {line.speaker === "Tonico"
-                      ? <img src={tonicoFor(week.n)} alt="" width={288} height={576} loading="lazy" className="h-16 w-8 shrink-0 object-contain mix-blend-multiply" />
+                      ? <img src={tonicoFor(week.n)} alt="" width={288} height={576} loading="lazy" className="h-16 w-8 shrink-0 object-contain " />
                       : <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-secondary font-display text-xl font-bold text-secondary-foreground">{line.speaker.charAt(0)}</span>}
                     <div className={cn("max-w-lg rounded-3xl px-5 py-4", index % 2 === 1 ? "rounded-br-lg bg-secondary" : "rounded-bl-lg bg-muted")}>
                       <p className="text-xs font-extrabold uppercase tracking-wider text-primary">{line.speaker}</p>

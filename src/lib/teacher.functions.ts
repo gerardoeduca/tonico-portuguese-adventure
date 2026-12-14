@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { introWeekSchema } from "./intro";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
@@ -49,7 +50,7 @@ export const gradeSubmission = createServerFn({ method: "POST" })
 
 export const saveAttendance = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({
-    groupId: z.string().uuid(), studentId: z.string().uuid(), week: z.number().int().min(1).max(8),
+    groupId: z.string().uuid(), studentId: z.string().uuid(), week: introWeekSchema,
     status: z.enum(["present", "absent", "excused"]),
   }).parse(data))
   .middleware([requireSupabaseAuth])

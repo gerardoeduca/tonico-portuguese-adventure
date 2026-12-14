@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, CalendarDays, ChevronRight, GraduationCap, LayoutDashboard, MessageCircle, ShieldCheck, Sparkles, Volume2 } from "lucide-react";
-import tonicoAsset from "@/assets/tonico_1.jpg.asset.json";
+import tonicoAsset from "@/assets/tonico-saludo.png.asset.json";
 import { Brand } from "@/components/brand";
 import { ContactForm, WhatsAppButtons } from "@/components/contact-form";
 import { Button } from "@/components/ui/button";
@@ -52,7 +52,7 @@ function HomePage() {
         <section className="learning-spaces" aria-label="Espacios de aprendizaje">
           <article className="kids-space">
             <div className="course-copy"><span className="course-tag"><Sparkles className="size-4" />PARA NIÑOS</span><h2>Olá, Brasil! con Tonico</h2><p><strong>4 semanas · 8 horas en vivo</strong><br />Una clase de 2 horas por semana.</p><p>Tonico guía el primer contacto con el portugués: saludos, palabras y situaciones sencillas mediante juegos, canciones e historias, con movimiento y pausas.</p><div className="course-tools"><span>🎵 Canciones</span><span>🎮 Juegos</span><span>⭐ Historias</span></div><Button asChild className="h-12 rounded-2xl"><Link to="/portal-ninos">Entrar con Tonico<ArrowRight /></Link></Button></div>
-            <div className="tonico-stage"><span className="tonico-greeting">Oi! ¡Vamos a jugar!</span><img src={tonicoAsset.url} alt="Tonico de cuerpo completo, mascota del espacio de niños" width={288} height={576} fetchPriority="high" /><span className="tonico-name">Tu compañero Tonico</span></div>
+            <div className="tonico-stage"><span className="tonico-greeting">Oi! ¡Vamos a jugar!</span><img src={tonicoAsset.url} alt="Tonico de cuerpo completo, mascota del espacio de niños" width={777} height={1117} fetchPriority="high" /><span className="tonico-name">Tu compañero Tonico</span></div>
           </article>
           <article className="adults-space"><div className="adult-decoration" aria-hidden="true">Aa<span>Oi.</span></div><div className="course-copy"><span className="course-tag"><BookOpen className="size-4" />PARA ADULTOS</span><h2>Portugués desde cero: primer contacto</h2><p><strong>4 semanas · 8 horas en vivo</strong><br />Una clase de 2 horas por semana.</p><p>Saludos, presentaciones, pronunciación básica y situaciones cotidianas. Un curso inicial corto para probar el idioma; no equivale a completar A1 ni otorga certificación oficial.</p><div className="course-tools"><span><BookOpen />Lecciones</span><span><Volume2 />Conversación</span><span><ShieldCheck />Práctica</span></div><Button asChild variant="secondary" className="h-12 rounded-xl"><Link to="/aula-adultos">Entrar al aula de adultos<ArrowRight /></Link></Button></div></article>
         </section>

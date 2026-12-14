@@ -1,6 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { adultFinal, adultWeeks } from "@/content/adultos";
-import { kidsWeeks } from "@/content/ninos";
+import { adultFinal, adultWeeks, kidsWeeks } from "@/content/introductorio";
 import type { AdultWeek, Exercise, KidsWeek } from "@/content/types";
 import type { Database } from "@/integrations/supabase/types";
 import type { ClassroomData } from "@/lib/course";

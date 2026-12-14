@@ -265,7 +265,7 @@
 .course-tools svg { width: 13px; height: 13px; }
 .course-copy > a { margin-top: auto; font-size: 12px; max-width: 100%; padding-left: 16px; padding-right: 16px; }
 .tonico-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-.tonico-stage img { width: 112px; height: 224px; object-fit: contain; mix-blend-mode: multiply; }
+.tonico-stage img { width: 112px; height: 224px; object-fit: contain;  }
 .tonico-greeting { font-size: 10px; font-weight: 750; padding: 7px 9px; border-radius: 10px 10px 3px 10px; background: var(--card); transform: rotate(4deg); margin-bottom: 7px; white-space: nowrap; }
 .tonico-name { font-size: 9px; font-weight: 650; margin-top: 7px; opacity: .7; }
 .adults-space { background: var(--campus); color: var(--campus-foreground); }
@@ -308,7 +308,7 @@
 .kids-classroom .kids-header .text-primary-foreground\/75 { color: var(--muted-foreground); }
 .kids-classroom .kids-header .text-sun { color: var(--primary); }
 .kids-classroom .kids-header h1 { font-size: clamp(30px, 4vw, 46px); }
-.kids-classroom .kids-header img { max-height: 230px; width: 115px; object-fit: contain; mix-blend-mode: multiply; }
+.kids-classroom .kids-header img { max-height: 230px; width: 115px; object-fit: contain;  }
 .kids-classroom .kids-weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
 .kids-classroom .kids-weeks button { min-width: 0; }
 .adults-classroom { --primary: var(--campus); --secondary: oklch(0.92 0.03 166); --secondary-foreground: oklch(0.3 0.04 166); --background: oklch(0.94 0.022 166); background: var(--background); min-height: 100vh; }
@@ -322,3 +322,11 @@
 @media (min-width: 961px) and (max-width: 1023px) { .signed-school.school-layout { display: block; } .signed-school .school-sidebar { height: auto; position: static; padding: 16px 24px; } .signed-school .school-brand { width: 270px; } .signed-school .sidebar-caption, .signed-school .sidebar-bottom { display: none; } }
 .signed-school .school-nav.hidden { display: none; }
 @media (min-width: 1024px) { .signed-school .school-nav.hidden { display: flex; } }
+
+.tonico-widget { position: fixed; z-index: 60; right: 20px; bottom: 20px; }
+.tonico-chat { width: min(390px, calc(100vw - 24px)); height: min(650px, calc(100dvh - 24px)); display: flex; flex-direction: column; border: 2px solid var(--border); border-radius: 24px; background: var(--card); color: var(--foreground); box-shadow: 0 16px 50px #0003; overflow: hidden; }
+.tonico-messages { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.tonico-bubble { border-radius: 16px; background: var(--secondary); padding: 12px; font-size: 14px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tonico-user { background: var(--primary); color: var(--primary-foreground); margin-left: 28px; }
+.tonico-chat .whatsapp-buttons { gap: 6px; }
+@media(max-width:640px) { .tonico-widget { right: 12px; bottom: 12px; } }

@@ -39,3 +39,6 @@ use the editor.
 - Course catalog reads require an active program and area; authenticated admins and related group members retain access to inactive courses so existing teaching workflows remain available.
 - Public launch pricing and promotion dates are read from `course_launch_offer`; administrator-only writes are validated in server functions and RLS so visitors cannot change the offer.
 - Interest responses use a separate protected table and anonymous validated server submission; they never create enrollments or payments, because availability is not a reservation.
+
+- The initial classrooms read only `src/content/introductorio.ts`; keep the extended syllabus separate so introductory reads and submissions remain limited to the first cycle.
+- Tonico uses a bounded conversation and server-only Gateway SDK calls with public live offer data; the current children/adults offer overrides the older assistant brief to avoid false prices or certificates.
