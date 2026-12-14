@@ -6,7 +6,9 @@ import {
   CalendarCheck,
   CheckCircle2,
   ClipboardList,
+  ExternalLink,
   Megaphone,
+  Paperclip,
   Users,
 } from "lucide-react";
 import { useState } from "react";
@@ -23,6 +25,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { getSubmissionFile } from "@/lib/classroom.functions";
 import {
   gradeFinal,
   gradeSubmission,
@@ -372,12 +375,20 @@ function SubmissionGradeEditor({
   onSaved: () => void;
 }) {
   const gradeFn = useServerFn(gradeSubmission);
+  const getFileFn = useServerFn(getSubmissionFile);
   const [grade, setGrade] = useState(String(submission.grade ?? ""));
   const [feedback, setFeedback] = useState(submission.feedback ?? "");
+  const [fileUrl, setFileUrl] = useState<string | null>(null);
   const mutation = useMutation({
     mutationFn: () => gradeFn({ data: { id: submission.id, grade: Number(grade), feedback } }),
     onSuccess: onSaved,
   });
+  const fileMutation = useMutation({
+    mutationFn: (path: string) => getFileFn({ data: { path } }),
+    onMutate: () => setFileUrl(null),
+    onSuccess: ({ url }) => setFileUrl(url),
+  });
+  const filePath = submission.file_path;
 
   return (
     <form
@@ -396,10 +407,37 @@ function SubmissionGradeEditor({
       {submission.text_answer && (
         <p className="mt-3 whitespace-pre-wrap text-sm leading-6">{submission.text_answer}</p>
       )}
-      {submission.file_path && (
-        <p className="mt-2 break-all text-xs text-muted-foreground">
-          Archivo adjunto disponible desde el flujo de entregas.
-        </p>
+      {filePath && (
+        <div className="mt-3">
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={fileMutation.isPending}
+            onClick={() => fileMutation.mutate(filePath)}
+          >
+            <Paperclip />
+            {fileMutation.isPending ? "Preparando enlace…" : "Generar enlace seguro"}
+          </Button>
+          {fileMutation.isError && (
+            <p role="alert" className="mt-2 text-xs text-destructive">
+              {fileMutation.error.message}
+            </p>
+          )}
+          {fileUrl && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              <a
+                href={fileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-primary underline"
+              >
+                Abrir archivo adjunto <ExternalLink className="size-3" />
+              </a>
+              {" · El enlace expira en un minuto."}
+            </p>
+          )}
+        </div>
       )}
       <div className="mt-3 grid gap-3 sm:grid-cols-[8rem_1fr]">
         <div className="space-y-1">
